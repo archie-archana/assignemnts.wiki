@@ -215,6 +215,70 @@ AFFINE CIPHER:
 
 ![image](https://github.com/archie-archana/assignemnts/assets/140914702/fea23f35-d1e4-482d-8c6f-73b68da32789)
 
+package practisequestions;
+
+import java.util.Scanner;
+public class affinecipher {
+	static int a;
+	static int b;
+	
+	public static String encryption(char[] message) {
+		String c="";
+		for(int i=0;i<message.length;i++)
+		{
+			if(message[i]!=' ')
+			{
+			c=c+(char)((((a * (message[i] - 'A')) + b) % 26) + 'A');
+			}
+			else {
+				c+=message[i];
+			}
+		}
+		return c;
+	}
+	
+	 public static String decryption(String M)
+	    {
+	        String decrpt = "";
+	        //int a = 3;
+	        //int b = 6;
+	        int a_inv = 0;
+	        int flag = 0;
+	        for (int i = 0; i < 26; i++)
+	        {
+	            flag = (a * i) % 26;
+	            if (flag == 1)
+	            {
+	                a_inv = i;
+	                //System.out.println(a+" "+b);
+	            }
+	        }
+	        for (int i = 0; i < M.length(); i++)
+	        {
+	        	if(M.charAt(i)!=' ') {
+	            decrpt = decrpt + (char) (((a_inv * ((M.charAt(i)+'A' - b)) % 26)) + 'A');
+	        	}
+	        	else {
+	        		decrpt+=M.charAt(i);
+	        	}
+	        }
+	        return decrpt;
+	    }
+	 
+public static void main(String args[]) {
+	Scanner sc=new Scanner(System.in);
+	System.out.println("Enter the message: ");
+    String message = sc.nextLine();
+    System.out.println("Enter the keys:");
+    a=sc.nextInt();
+    b=sc.nextInt();
+    String msg=encryption(message.toCharArray());
+    System.out.println("Encrypted Message is : "+msg);
+    System.out.print("Decrypted Message is :"+ decryption(msg));
+}
+}
+
+
 COMBINING LFSR:
 
 ![image](https://github.com/archie-archana/assignemnts/assets/140914702/9434c01a-516e-4088-bd0a-d0446ded24bd)
