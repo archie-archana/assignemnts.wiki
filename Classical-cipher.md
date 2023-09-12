@@ -16,3 +16,11 @@ VIGENERE CIPHER:
 CEASAR CIPHER
 ![image](https://github.com/archie-archana/assignemnts/assets/140914702/5432ebf9-9aa5-4e90-938c-2dc32c9a6d22)
 
+AFFINE CIPHER:
+
+![image](https://github.com/archie-archana/assignemnts/assets/140914702/fea23f35-d1e4-482d-8c6f-73b68da32789)
+
+COMBINING LFSR:
+
+![image](https://github.com/archie-archana/assignemnts/assets/140914702/9434c01a-516e-4088-bd0a-d0446ded24bd)
+
