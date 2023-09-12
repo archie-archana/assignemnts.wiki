@@ -6,8 +6,93 @@ Transposition cipher
 
 ![image](https://github.com/archie-archana/assignemnts/assets/140914702/b3230c7c-6a64-42ec-a827-720b3abc3bc9)
 
+#include <stdio.h>
+#include <string.h>
+
+void transposeCipher(char text[], int key) {
+    int len = strlen(text);
+    char cipher[key][len / key];
+    int k = 0;
+
+    for (int i = 0; i < key; ++i) {
+        for (int j = 0; j < len / key; ++j) {
+            cipher[i][j] = text[k++];
+        }
+    }
+
+    printf("Ciphered text: ");
+    for (int i = 0; i < len / key; ++i) {
+        for (int j = 0; j < key; ++j) {
+            printf("%c", cipher[j][i]);
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    char text[100];
+    int key;
+
+    printf("Enter text: ");
+    gets(text);
+
+    printf("Enter key: ");
+    scanf("%d", &key);
+
+    transposeCipher(text, key);
+
+    return 0;
+}
+
+
 
 HILL cipher output:
+
+#include <stdio.h>
+#include <string.h>
+
+#define MOD 26
+
+void hillCipher(char text[], int key[3][3]) {
+    int len = strlen(text);
+    int result[len];
+
+    for (int i = 0; i < len; i += 3) {
+        for (int j = 0; j < 3; j++) {
+            result[i + j] = 0;
+            for (int k = 0; k < 3; k++) {
+                result[i + j] += key[j][k] * (text[i + k] - 'A');
+            }
+            result[i + j] %= MOD;
+        }
+    }
+
+    for (int i = 0; i < len; ++i) {
+        text[i] = 'A' + result[i];
+    }
+}
+
+int main() {
+    char text[100];
+    int key[3][3];
+
+    printf("Enter text (in uppercase): ");
+    gets(text);
+
+    printf("Enter the 3x3 key matrix (9 integers): ");
+    for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) {
+            scanf("%d", &key[i][j]);
+        }
+    }
+
+    hillCipher(text, key);
+
+    printf("Ciphered text: %s\n", text);
+
+    return 0;
+}
+
 
 ![image](https://github.com/archie-archana/assignemnts/assets/140914702/18f5fc00-90df-43ef-9903-40f4b0c85459)
 
