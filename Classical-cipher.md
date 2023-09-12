@@ -15,6 +15,61 @@ VIGENERE CIPHER:
 
 ![image](https://github.com/archie-archana/assignemnts/assets/140914702/a758c34f-ba71-4ff4-a53a-669ee1bdddf2)
 
+
+package classicalciphers;
+
+import java.util.Scanner;
+public class vigenerecipher
+{
+    public static String encrypt(String text, final String key)
+    {
+        String res = "";
+        text = text.toUpperCase();
+        for (int i = 0, j = 0; i < text.length(); i++)
+        {
+            char c = text.charAt(i);
+            if (c < 'A' || c > 'Z')
+                continue;
+            res += (char) ((c + key.charAt(j) - 2 * 'A') % 26 + 'A');
+            j = ++j % key.length();
+        }
+        return res;
+    }
+ 
+    public static String decrypt(String text, final String key)
+    {
+        String res = "";
+        text = text.toUpperCase();
+        for (int i = 0, j = 0; i < text.length(); i++)
+        {
+            char c = text.charAt(i);
+            if (c < 'A' || c > 'Z')
+                continue;
+            res += (char) ((c - key.charAt(j) + 26) % 26 + 'A');
+            j = ++j % key.length();
+        }
+        return res;
+    }
+ 
+    public static void main(String[] args)
+    {
+    	Scanner sc=new Scanner(System.in);
+        System.out.println("Enter the message:");
+        
+        String message = sc.nextLine();
+        System.out.println("Enter the key:");
+        String key =sc.nextLine();
+        
+        String encryptedMsg = encrypt(message, key);
+        System.out.println("String: " + message);
+        System.out.println("Encrypted message: " + encryptedMsg);
+        System.out.println("Decrypted message: " + decrypt(encryptedMsg, key));
+        sc.close();
+    }
+}
+
+
+
 CEASAR CIPHER
 ![image](https://github.com/archie-archana/assignemnts/assets/140914702/5432ebf9-9aa5-4e90-938c-2dc32c9a6d22)
 
