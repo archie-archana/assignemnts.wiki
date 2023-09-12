@@ -73,6 +73,59 @@ public class vigenerecipher
 CEASAR CIPHER
 ![image](https://github.com/archie-archana/assignemnts/assets/140914702/5432ebf9-9aa5-4e90-938c-2dc32c9a6d22)
 
+package classicalciphers;
+
+import java.util.Scanner;
+
+public class ceasarcipher
+{
+    public static final String ALPHABET = "abcdefghijklmnopqrstuvwxyz";
+ 
+    public static String encrypt(String plainText, int shiftKey)
+    {
+        plainText = plainText.toLowerCase();
+        String cipherText = "";
+        for (int i = 0; i < plainText.length(); i++)
+        {
+            int charPosition = ALPHABET.indexOf(plainText.charAt(i));
+            int keyVal = (shiftKey + charPosition) % 26;
+            char replaceVal = ALPHABET.charAt(keyVal);
+            cipherText += replaceVal;
+        }
+        return cipherText;
+    }
+ 
+    public static String decrypt(String cipherText, int shiftKey)
+    {
+        cipherText = cipherText.toLowerCase();
+        String plainText = "";
+        for (int i = 0; i < cipherText.length(); i++)
+        {
+            int charPosition = ALPHABET.indexOf(cipherText.charAt(i));
+            int keyVal = (charPosition - shiftKey) % 26;
+            if (keyVal < 0)
+            {
+                keyVal = ALPHABET.length() + keyVal;
+            }
+            char replaceVal = ALPHABET.charAt(keyVal);
+            plainText += replaceVal;
+        }
+        return plainText;
+    }
+ 
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the Message: ");
+        String message = new String();
+        message = sc.next();
+        System.out.println("Cipher:"+encrypt(message, 3));
+        System.out.println("Decrypted Message:"+decrypt(encrypt(message, 3), 3));
+        sc.close();
+    }
+}
+
+
 AFFINE CIPHER:
 
 ![image](https://github.com/archie-archana/assignemnts/assets/140914702/fea23f35-d1e4-482d-8c6f-73b68da32789)
