@@ -28,11 +28,17 @@ COMBINING LFSR:
 
 code:
 #include <stdio.h>
+
 #define LFSR_LENGTH 8
+
 void combineLFSRs(unsigned char lfsr1[LFSR_LENGTH], unsigned char lfsr2[LFSR_LENGTH]) {
+
     for (int i = 0; i < LFSR_LENGTH; i++) {
-        lfsr1[i] ^= lfsr2[i];
+
+        lfsr1[i] ^= lfsr2[I];
+
     }
+
 }
 
 int main() {
